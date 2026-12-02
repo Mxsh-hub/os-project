@@ -1,0 +1,17 @@
+[Unit]
+Description=Linux Network Interface Activity & Health Monitor
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/netmon
+ExecStart=/usr/bin/python3 -m netmon --mode stream --interval 2.0 --threshold 10MB/s --alert-log /var/log/netmon_alerts.log
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

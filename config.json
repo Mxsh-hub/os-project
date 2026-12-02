@@ -1,0 +1,12 @@
+{
+  "interval": 1.0,
+  "threshold": "10MB/s",
+  "rx_threshold": "8MB/s",
+  "tx_threshold": "5MB/s",
+  "quota": "10GB",
+  "interface": null,
+  "mode": "dashboard",
+  "alert_log": "netmon_alerts.log",
+  "proc_path": "/proc",
+  "sys_path": "/sys/class/net"
+}
